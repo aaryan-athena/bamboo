@@ -1,0 +1,230 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Bamboo Jhali design system — warm paper, golden bamboo, deep earth and leaf green,
+ * taken from the original matplotlib palette of the design studio.
+ */
+
+@theme inline {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-bamboo: var(--bamboo);
+  --color-bamboo-shadow: var(--bamboo-shadow);
+  --color-bamboo-light: var(--bamboo-light);
+  --color-frame: var(--frame);
+  --color-frame-edge: var(--frame-edge);
+  --color-earth: var(--earth);
+  --color-leaf: var(--leaf);
+  --color-leaf-foreground: var(--leaf-foreground);
+  --color-sage: var(--sage);
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-panel: var(--shadow-panel);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Raw palette */
+  --paper: oklch(0.97 0.011 89.7);
+  --panel: oklch(0.969 0.034 86.3);
+  --bamboo: oklch(0.713 0.099 76.2);
+  --bamboo-shadow: oklch(0.469 0.074 60);
+  --bamboo-light: oklch(0.838 0.082 81.6);
+  --frame: oklch(0.573 0.078 69.9);
+  --frame-edge: oklch(0.411 0.061 62.9);
+  --earth: oklch(0.361 0.043 65.8);
+  --leaf: oklch(0.483 0.067 129.8);
+  --leaf-foreground: oklch(0.97 0.011 89.7);
+  --sage: oklch(0.758 0.066 123.5);
+
+  /* Semantic */
+  --background: var(--paper);
+  --foreground: oklch(0.3 0.04 62);
+  --card: oklch(0.985 0.012 88);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.985 0.012 88);
+  --popover-foreground: var(--foreground);
+  --primary: var(--earth);
+  --primary-foreground: var(--paper);
+  --secondary: oklch(0.93 0.03 84);
+  --secondary-foreground: var(--earth);
+  --muted: oklch(0.935 0.018 85);
+  --muted-foreground: oklch(0.534 0.035 79.7);
+  --accent: oklch(0.9 0.05 82);
+  --accent-foreground: var(--earth);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: var(--paper);
+  --border: oklch(0.88 0.03 82);
+  --input: oklch(0.88 0.03 82);
+  --ring: var(--bamboo);
+  --chart-1: var(--sage);
+  --chart-2: oklch(0.732 0.083 80.1);
+  --chart-3: oklch(0.581 0.067 70.7);
+  --chart-4: var(--leaf);
+  --chart-5: var(--bamboo);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--earth);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--earth);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--bamboo);
+
+  --gradient-sun: radial-gradient(
+    120% 80% at 80% 0%,
+    color-mix(in oklab, var(--bamboo-light) 55%, transparent) 0%,
+    transparent 60%
+  );
+  --shadow-soft: 0 1px 2px color-mix(in oklab, var(--earth) 8%, transparent),
+    0 12px 32px -16px color-mix(in oklab, var(--earth) 25%, transparent);
+  --shadow-panel: 0 30px 60px -30px color-mix(in oklab, var(--bamboo-shadow) 55%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Bamboo finishes — scoped overrides of the panel palette (see src/lib/finishes.ts) */
+.finish-carbonised {
+  --bamboo: oklch(0.56 0.085 62);
+  --bamboo-shadow: oklch(0.34 0.055 55);
+  --bamboo-light: oklch(0.7 0.08 68);
+  --frame: oklch(0.42 0.06 55);
+  --frame-edge: oklch(0.3 0.045 52);
+}
+
+.finish-weathered {
+  --bamboo: oklch(0.74 0.02 90);
+  --bamboo-shadow: oklch(0.5 0.02 85);
+  --bamboo-light: oklch(0.86 0.015 90);
+  --frame: oklch(0.6 0.02 85);
+  --frame-edge: oklch(0.45 0.02 80);
+}
+
+.finish-ebony {
+  --bamboo: oklch(0.36 0.03 55);
+  --bamboo-shadow: oklch(0.2 0.02 50);
+  --bamboo-light: oklch(0.5 0.035 60);
+  --frame: oklch(0.3 0.025 52);
+  --frame-edge: oklch(0.18 0.015 50);
+}
+
+@utility bg-sun {
+  background-image: var(--gradient-sun);
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--leaf);
+}
+
+@utility arch {
+  border-radius: 999px 999px var(--radius-2xl) var(--radius-2xl);
+}
+
+/* Subtle woven texture used behind section bands */
+@utility bg-weave {
+  background-color: var(--secondary);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      color-mix(in oklab, var(--bamboo) 14%, transparent) 0 2px,
+      transparent 2px 22px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklab, var(--bamboo) 14%, transparent) 0 2px,
+      transparent 2px 22px
+    );
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
